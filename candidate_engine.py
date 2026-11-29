@@ -1,5 +1,6 @@
 DIGITS = set(range(1, 10))
 
+
 def get_candidates(grid, row, col):
 
     if grid[row][col] != 0:
@@ -12,7 +13,7 @@ def get_candidates(grid, row, col):
         for r in range(9)
     }
 
-    #to find the numbers inside 3x3 box
+    # to find the numbers inside 3x3 box
     box_row = (row // 3) * 3
     box_col = (col // 3) * 3
 
@@ -29,4 +30,28 @@ def get_candidates(grid, row, col):
     return candidates
 
 
+# ======================================================
+# GET CANDIDATES FOR ALL EMPTY CELLS
+# ======================================================
 
+def get_all_candidates(grid, eliminations=None):
+
+    if eliminations is None:
+        eliminations = {}
+
+    candidates = {}
+
+    for row in range(9):
+        for col in range(9):
+
+            if grid[row][col] == 0:
+
+                possible = get_candidates(grid, row, col)
+
+                removed = eliminations.get((row, col), set())
+
+                possible = possible - removed
+
+                candidates[(row, col)] = possible
+
+    return candidates
