@@ -1,13 +1,10 @@
 DIGITS = set(range(1, 10))
 
-
 def get_candidates(grid, row, col):
-
     if grid[row][col] != 0:
         return set()
 
     row_numbers = set(grid[row])
-
     column_numbers = {
         grid[r][col]
         for r in range(9)
@@ -30,26 +27,18 @@ def get_candidates(grid, row, col):
     return candidates
 
 
-# ======================================================
 # GET CANDIDATES FOR ALL EMPTY CELLS
-# ======================================================
-
 def get_all_candidates(grid, eliminations=None):
 
     if eliminations is None:
         eliminations = {}
-
     candidates = {}
 
     for row in range(9):
         for col in range(9):
-
             if grid[row][col] == 0:
-
                 possible = get_candidates(grid, row, col)
-
                 removed = eliminations.get((row, col), set())
-
                 possible = possible - removed
 
                 candidates[(row, col)] = possible

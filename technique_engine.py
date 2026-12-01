@@ -1,19 +1,9 @@
-from candidate_engine import get_all_candidates
-
-
-# ======================================================
 # NAKED SINGLES
-# ======================================================
-
 def find_naked_singles(grid, candidates):
-
     moves = []
-
     for (row, col), possible in candidates.items():
-
         if len(possible) == 1:
-
-            number = next(iter(possible))
+            number = list(possible)[0]
 
             moves.append({
                 "type": "placement",
@@ -25,26 +15,16 @@ def find_naked_singles(grid, candidates):
                     "This cell has only one possible candidate."
                 )
             })
-
     return moves
 
 
-# ======================================================
 # HIDDEN SINGLES
-# ======================================================
-
-def find_hidden_singles_in_unit(
-    grid, candidates, cells, unit_name
-):
-
+def find_hidden_singles_in_unit(grid, candidates, cells, unit_name):
     moves = []
 
     for number in range(1, 10):
-
         possible_cells = []
-
         for row, col in cells:
-
             if grid[row][col] != 0:
                 continue
 
@@ -52,9 +32,7 @@ def find_hidden_singles_in_unit(
                 possible_cells.append((row, col))
 
         if len(possible_cells) == 1:
-
             row, col = possible_cells[0]
-
             moves.append({
                 "type": "placement",
                 "technique": "Hidden Single",
@@ -72,14 +50,10 @@ def find_hidden_singles_in_unit(
 
 
 def find_hidden_singles(grid, candidates):
-
     moves = []
-
     # Rows
     for row in range(9):
-
         cells = []
-
         for col in range(9):
             cells.append((row, col))
 
@@ -91,7 +65,6 @@ def find_hidden_singles(grid, candidates):
 
     # Columns
     for col in range(9):
-
         cells = []
 
         for row in range(9):
@@ -106,7 +79,6 @@ def find_hidden_singles(grid, candidates):
     # Boxes
     for box_row in range(0, 9, 3):
         for box_col in range(0, 9, 3):
-
             cells = []
 
             for row in range(box_row, box_row + 3):
@@ -125,19 +97,13 @@ def find_hidden_singles(grid, candidates):
     return moves
 
 
-# ======================================================
 # NAKED PAIRS
-# ======================================================
-
 def find_naked_pairs(grid, candidates):
-
     moves = []
-
     units = []
 
     # Rows
     for row in range(9):
-
         units.append({
             "name": f"Row {row + 1}",
             "cells": [(row, col) for col in range(9)]
@@ -145,7 +111,6 @@ def find_naked_pairs(grid, candidates):
 
     # Columns
     for col in range(9):
-
         units.append({
             "name": f"Column {col + 1}",
             "cells": [(row, col) for row in range(9)]
@@ -154,7 +119,6 @@ def find_naked_pairs(grid, candidates):
     # Boxes
     for box_row in range(0, 9, 3):
         for box_col in range(0, 9, 3):
-
             cells = []
 
             for row in range(box_row, box_row + 3):
@@ -175,13 +139,9 @@ def find_naked_pairs(grid, candidates):
         pair_cells = {}
 
         for row, col in cells:
-
             possible = candidates.get((row, col), set())
-
             if len(possible) == 2:
-
                 pair = tuple(sorted(possible))
-
                 if pair not in pair_cells:
                     pair_cells[pair] = []
 
@@ -189,7 +149,6 @@ def find_naked_pairs(grid, candidates):
 
         # A pair must appear in exactly two cells
         for pair, locations in pair_cells.items():
-
             if len(locations) != 2:
                 continue
 
@@ -197,16 +156,12 @@ def find_naked_pairs(grid, candidates):
 
             # Eliminate pair numbers from other cells in the unit
             for row, col in cells:
-
                 if (row, col) in locations:
                     continue
 
                 possible = candidates.get((row, col), set())
-
                 removed = possible.intersection(pair_numbers)
-
                 if removed:
-
                     moves.append({
                         "type": "elimination",
                         "technique": "Naked Pair",

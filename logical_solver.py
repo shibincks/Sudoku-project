@@ -4,12 +4,10 @@ from validation_engine import validate_grid, is_solved
 
 
 def apply_deduction(grid, candidates, eliminations, deduction):
-
     row = deduction["row"]
     col = deduction["col"]
 
     if deduction["type"] == "placement":
-
         number = deduction["number"]
 
         if grid[row][col] != 0:
@@ -26,14 +24,12 @@ def apply_deduction(grid, candidates, eliminations, deduction):
         return True
 
     elif deduction["type"] == "elimination":
-
         cell = (row, col)
 
         if grid[row][col] != 0:
             return False
 
         current_candidates = candidates.get(cell, set())
-
         numbers_to_remove = set(deduction["numbers"])
 
         # Only remove candidates that currently exist
@@ -48,14 +44,12 @@ def apply_deduction(grid, candidates, eliminations, deduction):
             eliminations[cell] = set()
 
         eliminations[cell].update(numbers_to_remove)
-
         remaining = current_candidates - numbers_to_remove
 
         if not remaining:
             return False
 
         return True
-
     return False
 
 
@@ -71,13 +65,9 @@ def get_next_logical_step(grid, eliminations=None):
     }
 
     history = []
-
     while True:
-
         validation = validate_grid(working_grid)
-
         if not validation["valid"]:
-
             return {
                 "status": "invalid",
                 "grid": working_grid,
@@ -87,7 +77,6 @@ def get_next_logical_step(grid, eliminations=None):
             }
 
         if is_solved(working_grid):
-
             return {
                 "status": "solved",
                 "grid": working_grid,
@@ -102,9 +91,7 @@ def get_next_logical_step(grid, eliminations=None):
 
         # No candidates for an empty cell = contradiction
         for cell, possible in candidates.items():
-
             if not possible:
-
                 return {
                     "status": "contradiction",
                     "grid": working_grid,
@@ -112,13 +99,10 @@ def get_next_logical_step(grid, eliminations=None):
                     "history": history,
                     "cell": cell
                 }
-
         result = get_all_deductions(
             working_grid, candidates
         )
-
         if result["conflicts"]:
-
             return {
                 "status": "conflict",
                 "grid": working_grid,
@@ -126,32 +110,26 @@ def get_next_logical_step(grid, eliminations=None):
                 "history": history,
                 "conflicts": result["conflicts"]
             }
-
         deductions = result["deductions"]
 
         if not deductions:
-
             return {
                 "status": "stuck",
                 "grid": working_grid,
                 "eliminations": working_eliminations,
                 "history": history
             }
-
         deduction = deductions[0]
 
         # Automatically process eliminations internally
         if deduction["type"] == "elimination":
-
             changed = apply_deduction(
                 working_grid,
                 candidates,
                 working_eliminations,
                 deduction
             )
-
             if not changed:
-
                 return {
                     "status": "error",
                     "grid": working_grid,
@@ -169,10 +147,8 @@ def get_next_logical_step(grid, eliminations=None):
                 "explanations": deduction["explanations"][:],
                 "units": deduction["units"][:]
             })
-
             # Recalculate after the elimination
             continue
-
         # Return a placement for the GUI or solver
         return {
             "status": "move_available",
@@ -184,14 +160,12 @@ def get_next_logical_step(grid, eliminations=None):
 
 
 def apply_next_logical_move(grid, eliminations=None):
-
     if eliminations is None:
         eliminations = {}
 
     result = get_next_logical_step(grid, eliminations)
 
     if result["status"] != "move_available":
-
         return result
 
     deduction = result["deduction"]
@@ -211,7 +185,6 @@ def apply_next_logical_move(grid, eliminations=None):
     )
 
     if not changed:
-
         return {
             "status": "error",
             "message": "The deduction could not be applied."
@@ -245,11 +218,9 @@ def solve_logically(grid):
     steps = []
 
     while True:
-
         result = apply_next_logical_move(
             working_grid, eliminations
         )
-
         if result["status"] != "progress":
 
             return {
@@ -267,13 +238,9 @@ def solve_logically(grid):
         # processed eliminations and the applied placement.
         steps.extend(result["history"])
 
-
 def get_next_deduction(grid, eliminations=None):
-
     result = get_next_logical_step(grid, eliminations)
-
     if result["status"] == "move_available":
-
         return {
             "status": "move_available",
             "deduction": result["deduction"],
