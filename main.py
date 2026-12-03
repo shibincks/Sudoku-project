@@ -771,7 +771,7 @@ class SudokuApp:
                 entry = tk.Entry(
                     cell_frame,
                     width=3,
-                    font=("Arial", 48),
+                    font=("Arial", 25),
                     justify="center",
                     bd=0,
                     relief="flat",
